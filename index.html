@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarinoLab — Sviluppo Web, Programmazione & Servizi Digitali</title>
+  <title>MarinoLab — Sviluppo Web, AI, Programmazione & Servizi Digitali</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -31,7 +31,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient background glows */
     .glow-bg {
       position: fixed;
       inset: 0;
@@ -56,19 +55,19 @@
       z-index: 50;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 9, 15, 0.72);
+      background: rgba(7, 9, 15, 0.78);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 0;
-      gap: 16px;
+      padding: 15px 0;
+      gap: 14px;
     }
     .logo {
       font-weight: 800;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       letter-spacing: -0.03em;
       text-decoration: none;
       color: var(--text);
@@ -92,17 +91,33 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 18px;
       flex-wrap: wrap;
     }
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 500;
       transition: color 0.2s ease;
     }
     nav a:hover { color: var(--text); }
+
+    .lang-select {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
 
     /* Buttons */
     .btn {
@@ -137,11 +152,11 @@
       background: rgba(255, 255, 255, 0.1);
       transform: translateY(-2px);
     }
-    .btn-sm { padding: 9px 16px; font-size: 0.88rem; }
+    .btn-sm { padding: 9px 15px; font-size: 0.86rem; }
 
     /* Hero */
     .hero {
-      padding: 86px 0 72px;
+      padding: 78px 0 60px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 44px;
@@ -172,7 +187,7 @@
       50% { opacity: 0.45; transform: scale(1.3); }
     }
     .hero h1 {
-      font-size: clamp(2.3rem, 5vw, 3.65rem);
+      font-size: clamp(2.25rem, 4.9vw, 3.6rem);
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.03em;
@@ -186,7 +201,7 @@
     }
     .hero p {
       color: var(--muted);
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       max-width: 560px;
       margin-bottom: 30px;
     }
@@ -203,15 +218,8 @@
       padding-top: 22px;
       border-top: 1px solid var(--border);
     }
-    .stat strong {
-      display: block;
-      font-size: 1.2rem;
-      color: var(--text);
-    }
-    .stat span {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
+    .stat strong { display: block; font-size: 1.18rem; color: var(--text); }
+    .stat span { font-size: 0.84rem; color: var(--muted); }
 
     .hero-visual {
       position: relative;
@@ -256,12 +264,36 @@
       white-space: nowrap;
     }
 
-    /* Sections */
-    section { padding: 84px 0; }
-    .section-head {
-      max-width: 650px;
-      margin-bottom: 44px;
+    /* Infinite Marquee */
+    .marquee {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      overflow: hidden;
+      padding: 14px 0;
     }
+    .marquee-track {
+      display: flex;
+      gap: 38px;
+      width: max-content;
+      animation: scrollMarquee 26s linear infinite;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .marquee-track span::before {
+      content: "✦ ";
+      color: var(--accent);
+    }
+    @keyframes scrollMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-head { max-width: 680px; margin-bottom: 42px; }
     .section-kicker {
       color: var(--accent);
       font-size: 0.82rem;
@@ -279,7 +311,7 @@
     }
     .section-head p { color: var(--muted); font-size: 1.03rem; }
 
-    /* Services Grid */
+    /* Services */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -290,7 +322,7 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 26px;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .service-card:hover {
@@ -307,30 +339,72 @@
       display: grid;
       place-items: center;
       font-size: 1.35rem;
-      margin-bottom: 18px;
-    }
-    .service-card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 10px;
-    }
-    .service-card p {
-      color: var(--muted);
-      font-size: 0.94rem;
       margin-bottom: 16px;
     }
-    .tag-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .service-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .service-card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 14px; }
+    .tag-row { display: flex; gap: 7px; flex-wrap: wrap; }
     .tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #cbd5e1;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
     }
+
+    /* Interactive Estimator */
+    .estimator {
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .est-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 22px;
+    }
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+    .est-result {
+      background: rgba(7, 9, 15, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      text-align: center;
+    }
+    .est-price {
+      font-size: 2.3rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 6px 0;
+    }
+    .est-time { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
 
     /* Portfolio / Demos */
     .project-card {
@@ -346,11 +420,7 @@
       transform: translateY(-5px);
       border-color: rgba(129, 140, 248, 0.5);
     }
-    .project-img-wrap {
-      position: relative;
-      height: 210px;
-      overflow: hidden;
-    }
+    .project-img-wrap { position: relative; height: 210px; overflow: hidden; }
     .project-img-wrap img {
       width: 100%;
       height: 100%;
@@ -365,20 +435,15 @@
       left: 14px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(7, 9, 15, 0.8);
+      background: rgba(7, 9, 15, 0.82);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       font-size: 0.74rem;
       font-weight: 600;
       color: #7dd3fc;
     }
-    .project-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-    .project-body h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .project-body { padding: 24px; display: flex; flex-direction: column; flex-grow: 1; }
+    .project-body h3 { font-size: 1.16rem; margin-bottom: 8px; }
     .project-body p { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; flex-grow: 1; }
 
     /* Process */
@@ -393,21 +458,12 @@
       border-radius: var(--radius);
       padding: 26px;
     }
-    .step-num {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
+    .step-num { font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
     .step-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
     .step-card p { color: var(--muted); font-size: 0.93rem; }
 
     /* FAQ */
-    .faq-list {
-      display: grid;
-      gap: 12px;
-      max-width: 780px;
-    }
+    .faq-list { display: grid; gap: 12px; max-width: 780px; }
     details.faq-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -424,18 +480,9 @@
       align-items: center;
       gap: 12px;
     }
-    details.faq-item summary::after {
-      content: "+";
-      color: var(--accent);
-      font-size: 1.3rem;
-      font-weight: 500;
-    }
+    details.faq-item summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; font-weight: 500; }
     details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-top: 12px;
-    }
+    details.faq-item p { color: var(--muted); font-size: 0.94rem; margin-top: 12px; }
 
     /* Contact */
     .contact-wrap {
@@ -447,20 +494,9 @@
       border-radius: 24px;
       padding: 40px;
     }
-    .contact-info h2 {
-      font-size: 2rem;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
+    .contact-info h2 { font-size: 2rem; line-height: 1.15; margin-bottom: 14px; }
     .contact-info p { color: var(--muted); margin-bottom: 24px; }
-    .contact-point {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
+    .contact-point { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.95rem; }
     form { display: grid; gap: 14px; }
     input, select, textarea {
       width: 100%;
@@ -471,14 +507,9 @@
       color: var(--text);
       font: inherit;
       font-size: 0.95rem;
-      transition: border-color 0.2s ease;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 36px 0 46px;
@@ -493,21 +524,14 @@
       gap: 16px;
     }
 
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding-top: 52px; }
+      .hero, .estimator, .contact-wrap { grid-template-columns: 1fr; }
+      .hero { padding-top: 52px; }
       .hero-visual img { height: 290px; }
-      .contact-wrap { grid-template-columns: 1fr; padding: 26px; }
+      .estimator, .contact-wrap { padding: 24px; }
       nav a.hide-mobile { display: none; }
     }
   </style>
@@ -519,11 +543,17 @@
     <div class="container nav-inner">
       <a class="logo" href="#"><span class="logo-dot"></span>Marino<span>Lab</span></a>
       <nav>
-        <a href="#servizi" class="hide-mobile">Servizi</a>
-        <a href="#demo" class="hide-mobile">Demo</a>
-        <a href="#processo" class="hide-mobile">Come lavoriamo</a>
-        <a href="#faq" class="hide-mobile">FAQ</a>
-        <a class="btn btn-primary btn-sm" href="#contatti">Richiedi preventivo</a>
+        <a href="#servizi" class="hide-mobile" data-i18n="nav_services">Servizi</a>
+        <a href="#stima" class="hide-mobile" data-i18n="nav_calc">Stima rapida</a>
+        <a href="#demo" class="hide-mobile" data-i18n="nav_demo">Demo</a>
+        <a href="#faq" class="hide-mobile" data-i18n="nav_faq">FAQ</a>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="it">🇮🇹 IT</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="de">🇩🇪 DE</option>
+          <option value="fr">🇫🇷 FR</option>
+        </select>
+        <a class="btn btn-primary btn-sm" href="#contatti" data-i18n="nav_cta">Preventivo</a>
       </nav>
     </div>
   </header>
@@ -532,85 +562,154 @@
     <!-- HERO -->
     <section class="container hero">
       <div>
-        <div class="badge"><span class="badge-dot"></span>Disponibili per nuovi progetti</div>
-        <h1>Trasformiamo idee in <span class="grad">siti web, codice e soluzioni digitali</span> che funzionano.</h1>
-        <p>
-          Sviluppo web su misura, programmazione, automazioni e restyling per attività e liberi professionisti.
-          Lavoro diretto, prezzi chiari e consegna rapida.
-        </p>
+        <div class="badge"><span class="badge-dot"></span><span data-i18n="hero_badge">Disponibili per nuovi progetti</span></div>
+        <h1 data-i18n-html="hero_title">Trasformiamo idee in <span class="grad">siti web, AI e soluzioni digitali</span> che funzionano.</h1>
+        <p data-i18n="hero_sub">Sviluppo web su misura, programmazione, automazioni, chatbot AI e supporto digitale per aziende, professionisti e privati.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contatti">Inizia il tuo progetto →</a>
-          <a class="btn btn-secondary" href="#demo">Guarda le demo</a>
+          <a class="btn btn-primary" href="#stima" data-i18n="hero_btn1">Calcola una stima →</a>
+          <a class="btn btn-secondary" href="#demo" data-i18n="hero_btn2">Guarda le demo</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><strong>100%</strong><span>Su misura e responsive</span></div>
-          <div class="stat"><strong>Rapidi</strong><span>Risposta entro 24 ore</span></div>
-          <div class="stat"><strong>Chiari</strong><span>Preventivo senza sorprese</span></div>
+          <div class="stat"><strong>100%</strong><span data-i18n="stat1">Su misura e responsive</span></div>
+          <div class="stat"><strong data-i18n="stat2_val">Rapidi</strong><span data-i18n="stat2">Risposta entro 24 ore</span></div>
+          <div class="stat"><strong data-i18n="stat3_val">Chiari</strong><span data-i18n="stat3">Preventivo senza sorprese</span></div>
         </div>
       </div>
 
       <div class="hero-visual">
-        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" alt="Codice e sviluppo software su schermo" />
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" alt="Codice e sviluppo software" />
         <div class="hero-float">
           <div>
             <strong>MarinoLab Studio</strong>
-            <span>Web • Automazioni • Codice su misura</span>
+            <span data-i18n="float_sub">Web • AI • Automazioni • Supporto</span>
           </div>
           <div class="status-pill">● Online</div>
         </div>
       </div>
     </section>
 
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Siti Web & Landing Page</span>
+        <span>Chatbot & AI</span>
+        <span>Python & JavaScript</span>
+        <span>Automazioni & API</span>
+        <span>E-commerce & Menu QR</span>
+        <span>Ottimizzazione PC</span>
+        <span>Restyling Mobile</span>
+        <span>SEO Tecnico</span>
+        <span>Siti Web & Landing Page</span>
+        <span>Chatbot & AI</span>
+        <span>Python & JavaScript</span>
+        <span>Automazioni & API</span>
+        <span>E-commerce & Menu QR</span>
+        <span>Ottimizzazione PC</span>
+        <span>Restyling Mobile</span>
+        <span>SEO Tecnico</span>
+      </div>
+    </div>
+
     <!-- SERVIZI -->
     <section id="servizi">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-kicker">Servizi Digitali</div>
-          <h2>Tutto quello che serve per portare online e far crescere la tua attività</h2>
-          <p>Non solo siti vetrina: interveniamo sul codice, automatizziamo processi ripetitivi e sistemiamo ciò che non funziona.</p>
+          <div class="section-kicker" data-i18n="srv_kicker">Servizi Digitali</div>
+          <h2 data-i18n="srv_title">Soluzioni moderne per aziende, professionisti e vita quotidiana</h2>
+          <p data-i18n="srv_sub">Dal codice su misura all'intelligenza artificiale, fino al supporto pratico per velocizzare il tuo lavoro o il tuo PC.</p>
         </div>
 
         <div class="grid-3">
           <div class="service-card reveal">
             <div class="icon-box">💻</div>
-            <h3>Siti Web &amp; Landing Page</h3>
-            <p>Pagine veloci, moderne e ottimizzate per smartphone progettate per presentare i tuoi servizi e raccogliere contatti reali.</p>
-            <div class="tag-row"><span class="tag">HTML/CSS/JS</span><span class="tag">Responsive</span><span class="tag">Form contatti</span></div>
+            <h3 data-i18n="s1_t">Siti Web & Landing Page</h3>
+            <p data-i18n="s1_d">Pagine veloci, moderne e perfette da smartphone per presentare i tuoi servizi e raccogliere contatti.</p>
+            <div class="tag-row"><span class="tag">Responsive</span><span class="tag">Form contatti</span></div>
           </div>
-
+          <div class="service-card reveal">
+            <div class="icon-box">🤖</div>
+            <h3 data-i18n="s2_t">AI & Chatbot su Misura</h3>
+            <p data-i18n="s2_d">Assistenti intelligenti per rispondere ai clienti h24, automatizzare risposte e velocizzare il lavoro quotidiano.</p>
+            <div class="tag-row"><span class="tag">AI</span><span class="tag">Chatbot</span><span class="tag">Trend</span></div>
+          </div>
           <div class="service-card reveal">
             <div class="icon-box">⚙️</div>
-            <h3>Programmazione &amp; Script</h3>
-            <p>Piccoli software, script personalizzati, strumenti interni e utility su misura per risolvere problemi pratici e risparmiare ore di lavoro.</p>
-            <div class="tag-row"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Tool interni</span></div>
+            <h3 data-i18n="s3_t">Programmazione & Script</h3>
+            <p data-i18n="s3_d">Software leggeri, script Python/JS e utility personalizzate per risparmiare ore di compiti ripetitivi.</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">JavaScript</span></div>
           </div>
-
           <div class="service-card reveal">
             <div class="icon-box">⚡</div>
-            <h3>Automazioni &amp; Integrazioni</h3>
-            <p>Colleghiamo moduli di contatto, email, fogli di lavoro e API così le informazioni arrivano da sole nel posto giusto.</p>
-            <div class="tag-row"><span class="tag">API</span><span class="tag">Webhook</span><span class="tag">Workflow</span></div>
+            <h3 data-i18n="s4_t">Automazioni & API</h3>
+            <p data-i18n="s4_d">Colleghiamo moduli, email, fogli Excel/Sheets e webhook per far scorrere i dati in automatico.</p>
+            <div class="tag-row"><span class="tag">API</span><span class="tag">Webhook</span></div>
           </div>
-
+          <div class="service-card reveal">
+            <div class="icon-box">🛒</div>
+            <h3 data-i18n="s5_t">Menu Digitali, QR & Shop</h3>
+            <p data-i18n="s5_d">Cataloghi online, menu interattivi per locali, prenotazioni semplici e piccole vetrine e-commerce.</p>
+            <div class="tag-row"><span class="tag">QR Code</span><span class="tag">E-commerce</span></div>
+          </div>
+          <div class="service-card reveal">
+            <div class="icon-box">🖥️</div>
+            <h3 data-i18n="s6_t">Ottimizzazione PC & Privati</h3>
+            <p data-i18n="s6_d">Pulizia e velocizzazione PC, configurazione email, backup sicuri, cloud e aiuto pratico per chi non è esperto.</p>
+            <div class="tag-row"><span class="tag">Supporto</span><span class="tag">Sicurezza base</span></div>
+          </div>
           <div class="service-card reveal">
             <div class="icon-box">🎨</div>
-            <h3>Restyling &amp; Velocità</h3>
-            <p>Hai un sito datato o lento? Lo rinnoviamo nella grafica, miglioriamo la leggibilità da telefono e ottimizziamo i tempi di caricamento.</p>
-            <div class="tag-row"><span class="tag">UI Moderna</span><span class="tag">Mobile-first</span><span class="tag">Performance</span></div>
+            <h3 data-i18n="s7_t">Restyling & Velocità</h3>
+            <p data-i18n="s7_d">Rinnoviamo siti vecchi o lenti rendendoli chiari, veloci e facili da usare da telefono.</p>
+            <div class="tag-row"><span class="tag">UI Moderna</span><span class="tag">Performance</span></div>
           </div>
-
           <div class="service-card reveal">
             <div class="icon-box">🛠️</div>
-            <h3>Fix Bug &amp; Assistenza</h3>
-            <p>Correzzione di errori su pagine esistenti, problemi di layout, script bloccati e aggiornamenti rapidi senza dover rifare tutto da zero.</p>
-            <div class="tag-row"><span class="tag">Debug</span><span class="tag">Manutenzione</span><span class="tag">Supporto</span></div>
+            <h3 data-i18n="s8_t">Fix Bug & Assistenza</h3>
+            <p data-i18n="s8_d">Risoluzione rapida di errori, pagine rotte, problemi di layout e piccole modifiche senza rifare tutto.</p>
+            <div class="tag-row"><span class="tag">Debug</span><span class="tag">Manutenzione</span></div>
           </div>
-
           <div class="service-card reveal">
             <div class="icon-box">🚀</div>
-            <h3>Setup Tecnico &amp; SEO Base</h3>
-            <p>Pubblicazione online, configurazione dominio, HTTPS, meta tag per i motori di ricerca e verifica del corretto funzionamento.</p>
-            <div class="tag-row"><span class="tag">Deploy</span><span class="tag">Dominio</span><span class="tag">SEO tecnico</span></div>
+            <h3 data-i18n="s9_t">Setup Dominio & SEO Base</h3>
+            <p data-i18n="s9_d">Messa online, dominio personalizzato, HTTPS e ottimizzazione base per farti trovare su Google.</p>
+            <div class="tag-row"><span class="tag">Deploy</span><span class="tag">SEO</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STIMA RAPIDA -->
+    <section id="stima">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker" data-i18n="est_kicker">Calcolatore Rapido</div>
+          <h2 data-i18n="est_title">Fatti subito un'idea di prezzo e tempi</h2>
+          <p data-i18n="est_sub">Seleziona ciò che ti serve per ottenere una stima indicativa immediata, senza impegno.</p>
+        </div>
+
+        <div class="estimator reveal">
+          <div>
+            <strong data-i18n="est_step1">1. Cosa ti serve?</strong>
+            <div class="est-chips" id="serviceChips">
+              <button type="button" class="chip active" data-min="250" data-max="500" data-days="4-7 giorni" data-label="Sito web / Landing page">Sito web</button>
+              <button type="button" class="chip" data-min="200" data-max="450" data-days="3-6 giorni" data-label="AI / Chatbot">AI & Chatbot</button>
+              <button type="button" class="chip" data-min="100" data-max="300" data-days="2-4 giorni" data-label="Script / Automazione">Script / Automazione</button>
+              <button type="button" class="chip" data-min="150" data-max="350" data-days="3-5 giorni" data-label="Restyling / Velocità">Restyling</button>
+              <button type="button" class="chip" data-min="40" data-max="120" data-days="1-2 giorni" data-label="Fix Bug / Supporto PC">Fix / Supporto PC</button>
+            </div>
+
+            <strong data-i18n="est_step2">2. Urgenza</strong>
+            <div class="est-chips" id="urgencyChips">
+              <button type="button" class="chip active" data-mult="1" data-label="Standard">Standard</button>
+              <button type="button" class="chip" data-mult="1.25" data-label="Priorità rapida">Priorità rapida (+25%)</button>
+            </div>
+          </div>
+
+          <div class="est-result">
+            <span style="color: var(--muted); font-size: 0.85rem;" data-i18n="est_label">Stima indicativa</span>
+            <div class="est-price" id="estPrice">€250 – €500</div>
+            <div class="est-time" id="estTime">Tempi medi: 4-7 giorni</div>
+            <button type="button" class="btn btn-primary btn-sm" id="applyEstimateBtn" data-i18n="est_btn">Usa questa stima →</button>
           </div>
         </div>
       </div>
@@ -620,21 +719,20 @@
     <section id="demo">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-kicker">Portfolio &amp; Demo</div>
-          <h2>Esempi di ciò che possiamo realizzare per te</h2>
-          <p>Progetti dimostrativi pensati per mostrare stile, chiarezza e qualità tecnica prima ancora di iniziare.</p>
+          <div class="section-kicker" data-i18n="demo_kicker">Portfolio & Demo</div>
+          <h2 data-i18n="demo_title">Esempi di ciò che possiamo realizzare per te</h2>
         </div>
 
         <div class="grid-3">
           <article class="project-card reveal">
             <div class="project-img-wrap">
-              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Sito dimostrativo per ristorante e locale" />
-              <span class="project-badge">Demo • Attività Locale</span>
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Sito dimostrativo per ristorante" />
+              <span class="project-badge">Demo • Locali</span>
             </div>
             <div class="project-body">
-              <h3>Ristorante &amp; Locale Moderno</h3>
-              <p>Vetrina accattivante con menu digitale consultabile da telefono, orari, mappa interattiva e pulsante di prenotazione rapida.</p>
-              <a class="btn btn-secondary btn-sm" href="#contatti">Richiedi un progetto simile</a>
+              <h3 data-i18n="d1_t">Ristorante & Menu QR</h3>
+              <p data-i18n="d1_d">Vetrina moderna con menu consultabile da smartphone, orari, mappa e prenotazione rapida.</p>
+              <a class="btn btn-secondary btn-sm" href="#contatti" data-i18n="demo_cta">Richiedi progetto simile</a>
             </div>
           </article>
 
@@ -644,51 +742,23 @@
               <span class="project-badge">Demo • Automazione</span>
             </div>
             <div class="project-body">
-              <h3>Dashboard &amp; Gestione Dati</h3>
-              <p>Interfaccia pulita per raccogliere richieste, monitorare dati principali e automatizzare l'invio di notifiche e report.</p>
-              <a class="btn btn-secondary btn-sm" href="#contatti">Richiedi un progetto simile</a>
+              <h3 data-i18n="d2_t">Dashboard & Automazioni</h3>
+              <p data-i18n="d2_d">Pannello pulito per raccogliere richieste, monitorare dati e automatizzare notifiche.</p>
+              <a class="btn btn-secondary btn-sm" href="#contatti" data-i18n="demo_cta">Richiedi progetto simile</a>
             </div>
           </article>
 
           <article class="project-card reveal">
             <div class="project-img-wrap">
-              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Landing page per studio professionale" />
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Landing page professionale" />
               <span class="project-badge">Demo • Professionisti</span>
             </div>
             <div class="project-body">
-              <h3>Landing Page ad Alta Conversione</h3>
-              <p>Pagina essenziale studiata per liberi professionisti e studi: presentazione autorevole, FAQ e modulo richiesta preventivo.</p>
-              <a class="btn btn-secondary btn-sm" href="#contatti">Richiedi un progetto simile</a>
+              <h3 data-i18n="d3_t">Landing Page Conversione</h3>
+              <p data-i18n="d3_d">Pagina essenziale studiata per studi e professionisti: autorevolezza, FAQ e contatti.</p>
+              <a class="btn btn-secondary btn-sm" href="#contatti" data-i18n="demo_cta">Richiedi progetto simile</a>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESSO -->
-    <section id="processo">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-kicker">Come Lavoriamo</div>
-          <h2>Semplice, trasparente, zero gergo tecnico</h2>
-        </div>
-
-        <div class="steps">
-          <div class="step-card reveal">
-            <div class="step-num">01 / ASCOLTO</div>
-            <h3>Ci racconti cosa ti serve</h3>
-            <p>Ci scrivi in poche righe il tuo obiettivo (nuovo sito, automazione, modifica). Ti rispondiamo con una proposta chiara e un preventivo trasparente.</p>
-          </div>
-          <div class="step-card reveal">
-            <div class="step-num">02 / SVILUPPO</div>
-            <h3>Progettazione e codice</h3>
-            <p>Costruiamo la soluzione su misura e ti inviamo un'anteprima privata così puoi controllare ogni dettaglio da PC e smartphone.</p>
-          </div>
-          <div class="step-card reveal">
-            <div class="step-num">03 / LANCIO</div>
-            <h3>Messa online e supporto</h3>
-            <p>Pubblichiamo il progetto, verifichiamo moduli e velocità, e ti consegniamo tutto pronto all'uso con un rapido supporto post-lancio.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -697,22 +767,22 @@
     <section id="faq">
       <div class="container">
         <div class="section-head reveal">
-          <div class="section-kicker">Domande Frequenti</div>
-          <h2>Quello che è utile sapere prima di iniziare</h2>
+          <div class="section-kicker">FAQ</div>
+          <h2 data-i18n="faq_title">Domande frequenti</h2>
         </div>
 
         <div class="faq-list reveal">
           <details class="faq-item">
-            <summary>Quanto tempo serve per un sito o un piccolo lavoro?</summary>
-            <p>Per fix tecnici, script mirati o landing page essenziali bastano spesso pochi giorni; per progetti più completi definiamo sempre tempi chiari prima di partire.</p>
+            <summary data-i18n="q1">Quanto tempo serve per un sito o un piccolo lavoro?</summary>
+            <p data-i18n="a1">Per fix tecnici, supporto PC o script mirati bastano 1-3 giorni; per siti completi definiamo sempre tempi chiari prima di iniziare.</p>
           </details>
           <details class="faq-item">
-            <summary>Posso chiedervi solo una modifica a un sito che ho già?</summary>
-            <p>Certamente. Lavoriamo anche su singoli interventi: correzioni di errori, adattamento mobile, moduli di contatto o miglioramenti grafici.</p>
+            <summary data-i18n="q2">Aiutate anche privati che non sono esperti di tecnologia?</summary>
+            <p data-i18n="a2">Sì: spieghiamo tutto in parole semplici e offriamo anche supporto pratico per PC, email, cloud e sicurezza di base.</p>
           </details>
           <details class="faq-item">
-            <summary>Come funziona il preventivo?</summary>
-            <p>Ci descrivi brevemente l'idea tramite il modulo qui sotto: ti prepariamo una stima chiara con cosa è incluso e cosa no, senza alcun impegno.</p>
+            <summary data-i18n="q3">Come funziona il preventivo?</summary>
+            <p data-i18n="a3">Ci descrivi cosa ti serve dal modulo qui sotto e ti rispondiamo con una proposta chiara e senza impegno.</p>
           </details>
         </div>
       </div>
@@ -723,28 +793,27 @@
       <div class="container">
         <div class="contact-wrap reveal">
           <div class="contact-info">
-            <div class="section-kicker">Contattaci</div>
-            <h2>Raccontaci la tua idea e ricevi un preventivo chiaro.</h2>
-            <p>Che si tratti di un nuovo sito web, di uno script su misura o di un restyling rapido, siamo pronte ad ascoltarti.</p>
+            <div class="section-kicker" data-i18n="cnt_kicker">Contattaci</div>
+            <h2 data-i18n="cnt_title">Raccontaci la tua idea e ricevi un preventivo chiaro.</h2>
+            <p data-i18n="cnt_sub">Che sia un nuovo sito, un chatbot AI, uno script o un aiuto con il PC, siamo pronte a darti una mano.</p>
             <div class="contact-point">✉️ <span>[ciao@marinolab.it]</span></div>
-            <div class="contact-point">⏱️ <span>Risposta rapida entro 24 ore</span></div>
-            <div class="contact-point">📍 <span>Lavoriamo da remoto in tutta Italia</span></div>
+            <div class="contact-point">⏱️ <span data-i18n="cnt_resp">Risposta rapida entro 24 ore</span></div>
+            <div class="contact-point">🌍 <span data-i18n="cnt_loc">Supporto da remoto in tutta Europa</span></div>
           </div>
 
           <form id="contactForm" action="https://formspree.io/f/TUO_CODICE" method="POST">
-            <input type="text" name="nome" placeholder="Il tuo nome o nome attività" required />
+            <input type="text" name="nome" placeholder="Il tuo nome o attività" required />
             <input type="email" name="email" placeholder="La tua email" required />
-            <select name="servizio" required>
-              <option value="" disabled selected>Che servizio ti interessa?</option>
+            <select name="servizio" id="serviceSelect" required>
               <option value="Sito web / Landing page">Sito web / Landing page</option>
-              <option value="Programmazione / Script">Programmazione / Script su misura</option>
-              <option value="Automazioni / Integrazioni">Automazioni / Integrazioni</option>
-              <option value="Restyling / Velocità">Restyling / Velocizzazione</option>
-              <option value="Fix bug / Assistenza">Fix bug / Assistenza tecnica</option>
+              <option value="AI / Chatbot">AI / Chatbot</option>
+              <option value="Script / Automazione">Script / Automazione</option>
+              <option value="Restyling / Velocità">Restyling / Velocità</option>
+              <option value="Fix Bug / Supporto PC">Fix Bug / Supporto PC</option>
               <option value="Altro">Altro</option>
             </select>
-            <textarea name="messaggio" rows="4" placeholder="Descrivi brevemente cosa ti serve..." required></textarea>
-            <button class="btn btn-primary" type="submit">Invia richiesta →</button>
+            <textarea name="messaggio" id="messageBox" rows="4" placeholder="Descrivi brevemente cosa ti serve..." required></textarea>
+            <button class="btn btn-primary" type="submit" data-i18n="cnt_btn">Invia richiesta →</button>
             <p id="statusMsg" style="color: var(--accent); font-size: 0.92rem; min-height: 22px;"></p>
           </form>
         </div>
@@ -754,15 +823,219 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© <span id="year"></span> MarinoLab — Siti Web, Programmazione &amp; Servizi Digitali</div>
-      <div>
-        <a href="#contatti" style="color: var(--muted); text-decoration: none;">Privacy: i dati inviati dal modulo servono solo per risponderti.</a>
-      </div>
+      <div>© <span id="year"></span> MarinoLab — Web, AI, Code &amp; Digital Services</div>
+      <div data-i18n="footer_priv">Privacy: i dati inviati dal modulo servono solo per risponderti.</div>
     </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Traduzioni IT / EN / DE / FR
+    const i18n = {
+      it: {
+        nav_services: "Servizi", nav_calc: "Stima rapida", nav_demo: "Demo", nav_faq: "FAQ", nav_cta: "Preventivo",
+        hero_badge: "Disponibili per nuovi progetti",
+        hero_title: 'Trasformiamo idee in <span class="grad">siti web, AI e soluzioni digitali</span> che funzionano.',
+        hero_sub: "Sviluppo web su misura, programmazione, automazioni, chatbot AI e supporto digitale per aziende, professionisti e privati.",
+        hero_btn1: "Calcola una stima →", hero_btn2: "Guarda le demo",
+        stat1: "Su misura e responsive", stat2_val: "Rapidi", stat2: "Risposta entro 24 ore", stat3_val: "Chiari", stat3: "Preventivo senza sorprese",
+        float_sub: "Web • AI • Automazioni • Supporto",
+        srv_kicker: "Servizi Digitali", srv_title: "Soluzioni moderne per aziende, professionisti e vita quotidiana",
+        srv_sub: "Dal codice su misura all'intelligenza artificiale, fino al supporto pratico per velocizzare il tuo lavoro o il tuo PC.",
+        s1_t: "Siti Web & Landing Page", s1_d: "Pagine veloci, moderne e perfette da smartphone per presentare i tuoi servizi e raccogliere contatti.",
+        s2_t: "AI & Chatbot su Misura", s2_d: "Assistenti intelligenti per rispondere ai clienti h24, automatizzare risposte e velocizzare il lavoro quotidiano.",
+        s3_t: "Programmazione & Script", s3_d: "Software leggeri, script Python/JS e utility personalizzate per risparmiare ore di compiti ripetitivi.",
+        s4_t: "Automazioni & API", s4_d: "Colleghiamo moduli, email, fogli Excel/Sheets e webhook per far scorrere i dati in automatico.",
+        s5_t: "Menu Digitali, QR & Shop", s5_d: "Cataloghi online, menu interattivi per locali, prenotazioni semplici e piccole vetrine e-commerce.",
+        s6_t: "Ottimizzazione PC & Privati", s6_d: "Pulizia e velocizzazione PC, configurazione email, backup sicuri, cloud e aiuto pratico per chi non è esperto.",
+        s7_t: "Restyling & Velocità", s7_d: "Rinnoviamo siti vecchi o lenti rendendoli chiari, veloci e facili da usare da telefono.",
+        s8_t: "Fix Bug & Assistenza", s8_d: "Risoluzione rapida di errori, pagine rotte, problemi di layout e piccole modifiche senza rifare tutto.",
+        s9_t: "Setup Dominio & SEO Base", s9_d: "Messa online, dominio personalizzato, HTTPS e ottimizzazione base per farti trovare su Google.",
+        est_kicker: "Calcolatore Rapido", est_title: "Fatti subito un'idea di prezzo e tempi",
+        est_sub: "Seleziona ciò che ti serve per ottenere una stima indicativa immediata, senza impegno.",
+        est_step1: "1. Cosa ti serve?", est_step2: "2. Urgenza", est_label: "Stima indicativa", est_btn: "Usa questa stima →",
+        demo_kicker: "Portfolio & Demo", demo_title: "Esempi di ciò che possiamo realizzare per te", demo_cta: "Richiedi progetto simile",
+        d1_t: "Ristorante & Menu QR", d1_d: "Vetrina moderna con menu consultabile da smartphone, orari, mappa e prenotazione rapida.",
+        d2_t: "Dashboard & Automazioni", d2_d: "Pannello pulito per raccogliere richieste, monitorare dati e automatizzare notifiche.",
+        d3_t: "Landing Page Conversione", d3_d: "Pagina essenziale studiata per studi e professionisti: autorevolezza, FAQ e contatti.",
+        faq_title: "Domande frequenti",
+        q1: "Quanto tempo serve per un sito o un piccolo lavoro?", a1: "Per fix tecnici, supporto PC o script mirati bastano 1-3 giorni; per siti completi definiamo sempre tempi chiari prima di iniziare.",
+        q2: "Aiutate anche privati che non sono esperti di tecnologia?", a2: "Sì: spieghiamo tutto in parole semplici e offriamo anche supporto pratico per PC, email, cloud e sicurezza di base.",
+        q3: "Come funziona il preventivo?", a3: "Ci descrivi cosa ti serve dal modulo qui sotto e ti rispondiamo con una proposta chiara e senza impegno.",
+        cnt_kicker: "Contattaci", cnt_title: "Raccontaci la tua idea e ricevi un preventivo chiaro.",
+        cnt_sub: "Che sia un nuovo sito, un chatbot AI, uno script o un aiuto con il PC, siamo pronte a darti una mano.",
+        cnt_resp: "Risposta rapida entro 24 ore", cnt_loc: "Supporto da remoto in tutta Europa", cnt_btn: "Invia richiesta →",
+        footer_priv: "Privacy: i dati inviati dal modulo servono solo per risponderti."
+      },
+      en: {
+        nav_services: "Services", nav_calc: "Estimate", nav_demo: "Demo", nav_faq: "FAQ", nav_cta: "Get a Quote",
+        hero_badge: "Available for new projects",
+        hero_title: 'We turn ideas into <span class="grad">websites, AI & digital solutions</span> that work.',
+        hero_sub: "Custom web development, programming, automations, AI chatbots and tech support for businesses, freelancers and individuals.",
+        hero_btn1: "Get an estimate →", hero_btn2: "View demos",
+        stat1: "Custom & responsive", stat2_val: "Fast", stat2: "Reply within 24 hours", stat3_val: "Clear", stat3: "No hidden fees",
+        float_sub: "Web • AI • Automations • Support",
+        srv_kicker: "Digital Services", srv_title: "Modern solutions for businesses, pros and everyday life",
+        srv_sub: "From custom code and AI to practical help that speeds up your workflow or your computer.",
+        s1_t: "Websites & Landing Pages", s1_d: "Fast, modern, mobile-friendly pages built to showcase your services and generate leads.",
+        s2_t: "Custom AI & Chatbots", s2_d: "Smart assistants to answer customers 24/7, automate replies and save time every day.",
+        s3_t: "Programming & Scripts", s3_d: "Lightweight software, Python/JS scripts and custom tools to eliminate repetitive tasks.",
+        s4_t: "Automations & APIs", s4_d: "We connect forms, emails, spreadsheets and webhooks so your data flows automatically.",
+        s5_t: "Digital Menus, QR & Shop", s5_d: "Online catalogs, interactive restaurant menus, booking pages and compact e-commerce stores.",
+        s6_t: "PC Optimization & Support", s6_d: "PC speedup, email setup, safe backups, cloud setup and friendly help for non-tech users.",
+        s7_t: "Redesign & Speed", s7_d: "We modernize slow or outdated websites to make them crisp, fast and mobile-ready.",
+        s8_t: "Bug Fixes & Care", s8_d: "Quick fixes for errors, broken layouts, scripts and small updates without rebuilding everything.",
+        s9_t: "Domain Setup & Basic SEO", s9_d: "Deployment, custom domain, HTTPS and essential SEO so people can find you on Google.",
+        est_kicker: "Quick Estimator", est_title: "Get an instant idea of price and timeline",
+        est_sub: "Select what you need for an immediate, no-obligation estimate.",
+        est_step1: "1. What do you need?", est_step2: "2. Priority", est_label: "Estimated range", est_btn: "Use this estimate →",
+        demo_kicker: "Portfolio & Demo", demo_title: "Examples of what we can build for you", demo_cta: "Request similar project",
+        d1_t: "Restaurant & QR Menu", d1_d: "Modern showcase with mobile menu, hours, map and quick booking button.",
+        d2_t: "Dashboard & Automations", d2_d: "Clean panel to collect leads, track metrics and automate notifications.",
+        d3_t: "High-Converting Landing Page", d3_d: "Focused page for professionals: trust, FAQ and quote request form.",
+        faq_title: "Frequently Asked Questions",
+        q1: "How long does a website or small task take?", a1: "Bug fixes, PC help or small scripts take 1-3 days; full websites get a clear timeline before we start.",
+        q2: "Do you help everyday users who aren't tech-savvy?", a2: "Yes: we explain everything plainly and offer practical help with PCs, email, cloud and basic security.",
+        q3: "How do quotes work?", a3: "Describe what you need in the form below and we'll send a clear, no-obligation proposal.",
+        cnt_kicker: "Contact Us", cnt_title: "Tell us your idea and get a clear quote.",
+        cnt_sub: "Whether it's a new website, AI chatbot, script or PC help, we're ready to help.",
+        cnt_resp: "Fast reply within 24 hours", cnt_loc: "Remote support across Europe", cnt_btn: "Send request →",
+        footer_priv: "Privacy: form data is only used to reply to your inquiry."
+      },
+      de: {
+        nav_services: "Leistungen", nav_calc: "Rechner", nav_demo: "Demo", nav_faq: "FAQ", nav_cta: "Angebot",
+        hero_badge: "Verfügbar für neue Projekte",
+        hero_title: 'Wir verwandeln Ideen in <span class="grad">Websites, KI & digitale Lösungen</span>, die funktionieren.',
+        hero_sub: "Individuelle Webentwicklung, Programmierung, Automatisierungen, KI-Chatbots und IT-Hilfe für Unternehmen und Privatpersonen.",
+        hero_btn1: "Schätzung berechnen →", hero_btn2: "Demos ansehen",
+        stat1: "Maßgeschneidert & responsiv", stat2_val: "Schnell", stat2: "Antwort in 24 Std.", stat3_val: "Klar", stat3: "Keine versteckten Kosten",
+        float_sub: "Web • KI • Automatisierung • Support",
+        srv_kicker: "Digitale Services", srv_title: "Moderne Lösungen für Unternehmen und Alltag",
+        srv_sub: "Von eigenem Code und KI bis zu praktischer Hilfe für Ihren Arbeitsalltag oder Ihren PC.",
+        s1_t: "Websites & Landingpages", s1_d: "Schnelle, moderne Seiten für Smartphone und Desktop, die Kunden überzeugen.",
+        s2_t: "KI & Chatbots", s2_d: "Intelligente Assistenten für 24/7-Kundenantworten und effiziente Arbeitsabläufe.",
+        s3_t: "Programmierung & Skripte", s3_d: "Leichte Software, Python/JS-Skripte und Tools gegen repetitive Aufgaben.",
+        s4_t: "Automatisierung & APIs", s4_d: "Wir verbinden Formulare, E-Mails, Tabellen und Webhooks automatisch.",
+        s5_t: "Digitale Menüs, QR & Shop", s5_d: "Online-Kataloge, interaktive Speisekarten und kompakte E-Commerce-Lösungen.",
+        s6_t: "PC-Optimierung & Hilfe", s6_d: "PC-Beschleunigung, E-Mail-Setup, Backups, Cloud und einfache Hilfe für Einsteiger.",
+        s7_t: "Redesign & Speed", s7_d: "Wir machen alte, langsame Websites modern, schnell und mobilfreundlich.",
+        s8_t: "Bugfixes & Wartung", s8_d: "Schnelle Fehlerbehebung und kleine Änderungen ohne kompletten Neubau.",
+        s9_t: "Domain & Basis-SEO", s9_d: "Veröffentlichung, Domain, HTTPS und technische Basis-Optimierung für Google.",
+        est_kicker: "Schnellrechner", est_title: "Sofortige Preis- und Zeitschätzung",
+        est_sub: "Wählen Sie aus, was Sie brauchen — unverbindlich und sofort.",
+        est_step1: "1. Was brauchen Sie?", est_step2: "2. Priorität", est_label: "Geschätzter Rahmen", est_btn: "Schätzung übernehmen →",
+        demo_kicker: "Portfolio & Demo", demo_title: "Beispiele unserer Arbeit", demo_cta: "Ähnliches Projekt anfragen",
+        d1_t: "Restaurant & QR-Menü", d1_d: "Moderne Website mit digitaler Speisekarte, Karte und Reservierung.",
+        d2_t: "Dashboard & Automation", d2_d: "Übersichtliches Panel für Anfragen, Daten und automatische Benachrichtigungen.",
+        d3_t: "Landingpage für Profis", d3_d: "Klare Seite für Dienstleister: Vertrauen, FAQ und Kontaktformular.",
+        faq_title: "Häufige Fragen",
+        q1: "Wie lange dauert eine Website oder kleine Aufgabe?", a1: "Kleine Fixes oder PC-Hilfe dauern 1–3 Tage; für Websites nennen wir vorab einen klaren Zeitplan.",
+        q2: "Helfen Sie auch Privatpersonen ohne Technikkenntnisse?", a2: "Ja, wir erklären alles verständlich und helfen bei PC, E-Mail, Cloud und Basissicherheit.",
+        q3: "Wie funktioniert das Angebot?", a3: "Beschreiben Sie Ihr Anliegen im Formular und Sie erhalten eine klare Rückmeldung.",
+        cnt_kicker: "Kontakt", cnt_title: "Erzählen Sie uns von Ihrer Idee.",
+        cnt_sub: "Website, KI-Chatbot, Skript oder PC-Hilfe — wir helfen Ihnen gerne weiter.",
+        cnt_resp: "Antwort innerhalb von 24 Stunden", cnt_loc: "Remote-Support in ganz Europa", cnt_btn: "Anfrage senden →",
+        footer_priv: "Datenschutz: Formulardaten werden nur zur Beantwortung Ihrer Anfrage genutzt."
+      },
+      fr: {
+        nav_services: "Services", nav_calc: "Estimation", nav_demo: "Démos", nav_faq: "FAQ", nav_cta: "Devis",
+        hero_badge: "Disponibles pour nouveaux projets",
+        hero_title: 'Nous transformons vos idées en <span class="grad">sites web, IA et solutions digitales</span> efficaces.',
+        hero_sub: "Développement web sur mesure, programmation, automatisations, chatbots IA et support numérique pour pros et particuliers.",
+        hero_btn1: "Estimer mon projet →", hero_btn2: "Voir les démos",
+        stat1: "Sur mesure & responsive", stat2_val: "Rapide", stat2: "Réponse sous 24h", stat3_val: "Clair", stat3: "Sans frais cachés",
+        float_sub: "Web • IA • Automatisation • Support",
+        srv_kicker: "Services Numériques", srv_title: "Des solutions modernes pour les entreprises et le quotidien",
+        srv_sub: "Du code sur mesure à l'IA, jusqu'à l'aide pratique pour accélérer votre travail ou votre PC.",
+        s1_t: "Sites Web & Landing Pages", s1_d: "Des pages rapides, modernes et adaptées au mobile pour attirer des clients.",
+        s2_t: "IA & Chatbots", s2_d: "Assistants intelligents pour répondre aux clients 24h/24 et gagner du temps.",
+        s3_t: "Programmation & Scripts", s3_d: "Logiciels légers, scripts Python/JS et outils pour supprimer les tâches répétitives.",
+        s4_t: "Automatisations & API", s4_d: "Connexion de formulaires, emails, tableaux et webhooks en automatique.",
+        s5_t: "Menus Digitaux, QR & Shop", s5_d: "Catalogues en ligne, menus QR pour restaurants et petites boutiques.",
+        s6_t: "Optimisation PC & Aide", s6_d: "Accélération PC, emails, sauvegardes, cloud et aide simple pour tous.",
+        s7_t: "Refonte & Vitesse", s7_d: "Nous modernisons les sites lents ou anciens pour un rendu rapide et fluide.",
+        s8_t: "Corrections & Support", s8_d: "Réparation rapide de bugs et petites modifications sans tout refaire.",
+        s9_t: "Domaine & SEO de base", s9_d: "Mise en ligne, nom de domaine, HTTPS et optimisation de base pour Google.",
+        est_kicker: "Estimateur Rapide", est_title: "Obtenez une idée de prix et de délai",
+        est_sub: "Sélectionnez votre besoin pour une estimation immédiate et sans engagement.",
+        est_step1: "1. De quoi avez-vous besoin ?", est_step2: "2. Priorité", est_label: "Estimation indicative", est_btn: "Utiliser cette estimation →",
+        demo_kicker: "Portfolio & Démos", demo_title: "Exemples de réalisations", demo_cta: "Demander un projet similaire",
+        d1_t: "Restaurant & Menu QR", d1_d: "Vitrine moderne avec menu mobile, horaires, carte et réservation rapide.",
+        d2_t: "Dashboard & Automatisation", d2_d: "Interface claire pour centraliser demandes, données et notifications.",
+        d3_t: "Landing Page Conversion", d3_d: "Page essentielle pour indépendants : confiance, FAQ et formulaire.",
+        faq_title: "Questions fréquentes",
+        q1: "Combien de temps faut-il pour un site ou une petite tâche ?", a1: "1 à 3 jours pour un correctif ou aide PC ; un planning clair est défini avant chaque site.",
+        q2: "Aidez-vous aussi les particuliers débutants ?", a2: "Oui, nous expliquons simplement et aidons pour le PC, les emails, le cloud et la sécurité.",
+        q3: "Comment fonctionne le devis ?", a3: "Décrivez votre besoin ci-dessous pour recevoir une proposition claire sans engagement.",
+        cnt_kicker: "Contact", cnt_title: "Parlez-nous de votre idée.",
+        cnt_sub: "Site web, chatbot IA, script ou aide PC : nous sommes prêtes à vous aider.",
+        cnt_resp: "Réponse rapide sous 24 heures", cnt_loc: "Support à distance dans toute l'Europe", cnt_btn: "Envoyer la demande →",
+        footer_priv: "Confidentialité : vos données servent uniquement à vous répondre."
+      }
+    };
+
+    function applyLang(lang) {
+      const dict = i18n[lang] || i18n.it;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      localStorage.setItem("marinolab_lang", lang);
+    }
+
+    const langSelect = document.getElementById("langSelect");
+    const savedLang = localStorage.getItem("marinolab_lang") || "it";
+    langSelect.value = savedLang;
+    applyLang(savedLang);
+    langSelect.addEventListener("change", (e) => applyLang(e.target.value));
+
+    // Calcolatore stima rapida
+    let selService = document.querySelector("#serviceChips .chip.active");
+    let selUrgency = document.querySelector("#urgencyChips .chip.active");
+    const estPrice = document.getElementById("estPrice");
+    const estTime = document.getElementById("estTime");
+
+    function updateEstimate() {
+      const min = Math.round(Number(selService.dataset.min) * Number(selUrgency.dataset.mult));
+      const max = Math.round(Number(selService.dataset.max) * Number(selUrgency.dataset.mult));
+      estPrice.textContent = `€${min} – €${max}`;
+      estTime.textContent = `Tempi medi: ${selService.dataset.days}`;
+    }
+
+    document.querySelectorAll("#serviceChips .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#serviceChips .chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        selService = btn;
+        updateEstimate();
+      });
+    });
+
+    document.querySelectorAll("#urgencyChips .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#urgencyChips .chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        selUrgency = btn;
+        updateEstimate();
+      });
+    });
+
+    document.getElementById("applyEstimateBtn").addEventListener("click", () => {
+      const label = selService.dataset.label;
+      const select = document.getElementById("serviceSelect");
+      for (const opt of select.options) {
+        if (opt.value === label) select.value = label;
+      }
+      document.getElementById("messageBox").value =
+        `Stima selezionata: ${label} (${selUrgency.dataset.label}) — ${estPrice.textContent}. `;
+      document.getElementById("contatti").scrollIntoView({ behavior: "smooth" });
+    });
 
     // Animazione comparsa allo scorrimento
     const observer = new IntersectionObserver((entries) => {
@@ -772,10 +1045,10 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // Invio modulo contatti
+    // Form contatti
     const form = document.getElementById("contactForm");
     const statusMsg = document.getElementById("statusMsg");
     form.addEventListener("submit", async (e) => {
@@ -795,7 +1068,7 @@
           statusMsg.textContent = "Messaggio inviato! Ti risponderemo al più presto.";
           form.reset();
         } else {
-          statusMsg.textContent = "Qualcosa è andato storto. Riprova o scrivici via email.";
+          statusMsg.textContent = "Errore nell'invio. Riprova o scrivici via email.";
         }
       } catch {
         statusMsg.textContent = "Errore di connessione. Riprova tra poco.";

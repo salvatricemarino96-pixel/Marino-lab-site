@@ -577,28 +577,120 @@
       font-size: 1.1rem;
       cursor: pointer;
     }
+
+    /* Realistic Before/After Page Comparison */
     .compare-wrap {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
-      height: 220px;
+      height: 310px;
       margin: 16px 0 12px;
-      background: #020617;
+      background: #ffffff;
     }
     .compare-side {
       position: absolute;
       inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      text-align: center;
+      overflow: hidden;
+      pointer-events: none;
     }
-    .compare-before { background: linear-gradient(135deg, #334155, #1e293b); color: #cbd5e1; }
-    .compare-after {
-      background: linear-gradient(135deg, #0284c7, #6366f1);
-      color: #ffffff;
+    .mock-old {
+      background: #e5e5e5;
+      color: #111111;
+      font-family: "Times New Roman", serif;
+      padding: 16px;
+    }
+    .mock-old .old-top {
+      background: #003366;
+      color: #ffff00;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      border: 2px ridge #999;
+      margin-bottom: 10px;
+    }
+    .mock-old .old-nav {
+      font-size: 0.75rem;
+      color: #0000ee;
+      text-decoration: underline;
+      margin-bottom: 12px;
+      word-spacing: 8px;
+    }
+    .mock-old .old-box {
+      background: #cccccc;
+      border: 1px solid #666;
+      padding: 10px;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .mock-old .old-btn {
+      display: inline-block;
+      background: #d4d0c8;
+      border: 2px outset #fff;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      color: #000;
+    }
+    .mock-new {
+      background: linear-gradient(145deg, #070b14, #0f172a);
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      padding: 18px;
       clip-path: inset(0 50% 0 0);
+    }
+    .mock-new .new-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 16px;
+    }
+    .mock-new .new-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      color: #7dd3fc;
+      background: rgba(56,189,248,0.14);
+      border: 1px solid rgba(56,189,248,0.3);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .mock-new h4 { font-size: 1.15rem; line-height: 1.2; margin-bottom: 6px; }
+    .mock-new p { font-size: 0.76rem; color: #94a3b8; margin-bottom: 12px; max-width: 280px; }
+    .mock-new .new-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mock-new .new-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.7rem;
+    }
+    .mock-new .new-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #05070c;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+    }
+    .compare-label {
+      position: absolute;
+      bottom: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      z-index: 3;
     }
     .compare-range { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
@@ -1083,19 +1175,34 @@
     <div class="modal-box">
       <button type="button" class="modal-close" data-close="compareModal">×</button>
       <h3>Anteprima Restyling: Prima / Dopo</h3>
-      <p style="color: var(--muted); font-size: 0.9rem;">Trascina il cursore per vedere la differenza tra un sito datato e una pagina moderna MarinoLab.</p>
+      <p style="color: var(--muted); font-size: 0.9rem;">Trascina il cursore per confrontare un sito datato con una pagina moderna MarinoLab.</p>
       <div class="compare-wrap">
-        <div class="compare-side compare-before">
-          <div>
-            <strong>PRIMA</strong>
-            <p style="font-size: 0.85rem; margin-top: 6px;">Lento • Testi tagliati su mobile • Nessun pulsante chiaro • Grafica spenta</p>
+        <div class="compare-side mock-old">
+          <div class="old-top">★ BENVENUTI NEL SITO DI TRATTORIA DA MARIO ★</div>
+          <div class="old-nav">Home Chi-Siamo Menu Dove-Siamo Contatti</div>
+          <div class="old-box">
+            <b>Siamo aperti dal 1998!</b><br />
+            Venite a trovarci in Via Roma 12 per mangiare bene. Per prenotare telefonate al numero fisso oppure mandate un fax.<br /><br />
+            <i>*Sito ottimizzato per Internet Explorer 6*</i>
           </div>
+          <span class="old-btn">Clicca qui per il PDF del menu (12 MB)</span>
+          <span class="compare-label" style="right: 10px;">PRIMA (Vecchio)</span>
         </div>
-        <div class="compare-side compare-after" id="compareAfter">
-          <div>
-            <strong>DOPO — MarinoLab</strong>
-            <p style="font-size: 0.85rem; margin-top: 6px;">Veloce • Perfetto su telefono • CTA evidente • Design moderno e pulito</p>
+
+        <div class="compare-side mock-new" id="compareAfter">
+          <div class="new-nav">
+            <strong>Trattoria Mario</strong>
+            <span style="color:#7dd3fc;">Prenota ora</span>
           </div>
+          <span class="new-badge">● Aperto oggi • 19:00 – 23:30</span>
+          <h4>Cucina autentica,<br />prenotazione in 1 tap.</h4>
+          <p>Menu digitale leggibile da telefono, allergeni chiari e mappa interattiva.</p>
+          <div class="new-cards">
+            <div class="new-card">🍝 <strong>Menu del giorno</strong><br /><span style="color:#94a3b8;">Aggiornato online</span></div>
+            <div class="new-card">📍 <strong>Via Roma 12</strong><br /><span style="color:#94a3b8;">Indicazioni GPS</span></div>
+          </div>
+          <span class="new-cta">Prenota un tavolo →</span>
+          <span class="compare-label" style="left: 10px; background: rgba(56,189,248,0.85); color:#05070c;">DOPO (MarinoLab)</span>
         </div>
       </div>
       <input type="range" min="0" max="100" value="50" class="compare-range" id="compareRange" />
@@ -1265,7 +1372,7 @@
         s1_t: "Sites Web & Landing Pages", s1_d: "Des pages rapides, modernes et adaptées au mobile pour attirer des clients.",
         s2_t: "IA & Chatbots", s2_d: "Assistants intelligents pour répondre aux clients 24h/24 et gagner du temps.",
         s3_t: "Programmation & Scripts", s3_d: "Logiciels légers, scripts Python/JS et outils pour supprimer les tâches répétitives.",
-        s4_t: "Automatisations & API", s4_d: "Connexion de formulaires, emails, tableaux et webhooks en automatique.",
+        s4_t: "Automatisations & APIs", s4_d: "Connexion de formulaires, emails, tableaux et webhooks en automatique.",
         s5_t: "Menus Digitaux, QR & Shop", s5_d: "Catalogues en ligne, menus QR pour restaurants et petites boutiques.",
         s6_t: "Optimisation PC & Aide", s6_d: "Accélération PC, emails, sauvegardes, cloud et aide simple pour tous.",
         s7_t: "Refonte & Vitesse", s7_d: "Nous modernisons les sites lents ou anciens pour un rendu rapide et fluide.",
@@ -1415,3 +1522,4 @@
   </script>
 </body>
 </html>
+
